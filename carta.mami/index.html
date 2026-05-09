@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Mi Mami 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Dancing+Script:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 25%, #e8b4e8 50%, #d7a4e8 75%, #c9a8f0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Caveat', cursive;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Fondo decorativo con flores pequeñas */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 10% 20%, rgba(255,182,193,0.3) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(216,170,240,0.3) 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, rgba(255,220,230,0.2) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  /* Pantalla de inicio (sobre) */
+  #sobre {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(160deg, #f9d4e8 0%, #e8bde8 50%, #d4a8f0 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 100;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  #sobre.abierto {
+    opacity: 0;
+    transform: scale(1.1);
+    pointer-events: none;
+  }
+
+  .sobre-ilustracion {
+    width: 220px;
+    margin-bottom: 24px;
+    filter: drop-shadow(0 8px 20px rgba(180, 100, 200, 0.3));
+    animation: flotar 3s ease-in-out infinite;
+  }
+
+  @keyframes flotar {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .sobre-texto {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.2rem;
+    color: #8B3FA8;
+    text-align: center;
+    text-shadow: 0 2px 8px rgba(180,100,220,0.3);
+    margin-bottom: 12px;
+  }
+
+  .sobre-subtexto {
+    font-family: 'Caveat', cursive;
+    font-size: 1.3rem;
+    color: #b067cc;
+    animation: pulsar 2s ease-in-out infinite;
+  }
+
+  @keyframes pulsar {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  /* Pétalos cayendo en la portada */
+  .petalo-bg {
+    position: fixed;
+    font-size: 1.5rem;
+    animation: caer linear infinite;
+    pointer-events: none;
+    z-index: 101;
+  }
+
+  @keyframes caer {
+    0% { transform: translateY(-60px) rotate(0deg); opacity: 0.8; }
+    100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* La carta */
+  #carta {
+    display: none;
+    max-width: 620px;
+    width: 95%;
+    margin: 40px auto;
+    position: relative;
+  }
+
+  #carta.visible {
+    display: block;
+    animation: revelar 0.9s ease forwards;
+  }
+
+  @keyframes revelar {
+    from { opacity: 0; transform: translateY(40px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .carta-papel {
+    background: linear-gradient(170deg, #fff5f9 0%, #fff0fb 40%, #f9f0ff 100%);
+    border-radius: 32px;
+    padding: 48px 44px 52px;
+    box-shadow:
+      0 20px 60px rgba(180, 100, 200, 0.2),
+      0 4px 16px rgba(200, 150, 220, 0.15),
+      inset 0 1px 0 rgba(255,255,255,0.9);
+    border: 2px solid rgba(220, 170, 240, 0.4);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Textura sutil de papel */
+  .carta-papel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 28px,
+      rgba(230, 185, 245, 0.12) 28px,
+      rgba(230, 185, 245, 0.12) 29px
+    );
+    border-radius: 32px;
+    pointer-events: none;
+  }
+
+  /* Flores decorativas SVG esquinas */
+  .flor-esquina {
+    position: absolute;
+    pointer-events: none;
+  }
+  .flor-esquina.tl { top: -6px; left: -6px; }
+  .flor-esquina.tr { top: -6px; right: -6px; transform: scaleX(-1); }
+  .flor-esquina.bl { bottom: -6px; left: -6px; transform: scaleY(-1); }
+  .flor-esquina.br { bottom: -6px; right: -6px; transform: scale(-1); }
+
+  /* Encabezado */
+  .carta-encabezado {
+    text-align: center;
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .carta-titulo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.8rem;
+    background: linear-gradient(135deg, #c2387a, #9b30c8, #7b52e8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .separador {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    margin: 12px 0;
+  }
+
+  .separador-linea {
+    height: 1.5px;
+    width: 60px;
+    background: linear-gradient(90deg, transparent, #d8a0e8, transparent);
+    border-radius: 2px;
+  }
+
+  /* Cuerpo de la carta */
+  .carta-cuerpo {
+    font-family: 'Caveat', cursive;
+    font-size: 1.35rem;
+    color: #5a3070;
+    line-height: 1.75;
+    position: relative;
+    z-index: 1;
+  }
+
+  .carta-cuerpo p {
+    margin-bottom: 18px;
+  }
+
+  .highlight {
+    color: #b030b8;
+    font-weight: 600;
+  }
+
+  .highlight-rosa {
+    color: #c2387a;
+    font-weight: 600;
+  }
+
+  /* Firma */
+  .carta-firma {
+    margin-top: 28px;
+    text-align: right;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.7rem;
+    color: #9b30c8;
+  }
+
+  .firma-corazones {
+    font-size: 1.4rem;
+    display: block;
+    margin-top: 4px;
+  }
+
+  /* Flores flotantes animadas en la carta */
+  .flores-flotantes {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    display: none;
+  }
+
+  .flores-flotantes.visible { display: block; }
+
+  .flor-float {
+    position: absolute;
+    animation: flotar-flor linear infinite;
+    font-size: 1.3rem;
+    opacity: 0.7;
+  }
+
+  @keyframes flotar-flor {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.5; }
+    100% { transform: translateY(-80px) rotate(360deg); opacity: 0; }
+  }
+
+  /* Scroll suave */
+  body { overflow-y: auto; overflow-x: hidden; }
+</style>
+</head>
+<body>
+
+<!-- Pétalos de fondo en el sobre -->
+<div class="petalo-bg" style="left:8%; animation-duration:6s; animation-delay:0s;">🌸</div>
+<div class="petalo-bg" style="left:20%; animation-duration:7s; animation-delay:1.5s;">💮</div>
+<div class="petalo-bg" style="left:35%; animation-duration:5s; animation-delay:0.7s;">🌷</div>
+<div class="petalo-bg" style="left:55%; animation-duration:8s; animation-delay:2.3s;">🌸</div>
+<div class="petalo-bg" style="left:70%; animation-duration:6.5s; animation-delay:1s;">💐</div>
+<div class="petalo-bg" style="left:85%; animation-duration:7.5s; animation-delay:3s;">🌸</div>
+
+<!-- Pantalla de inicio: el sobre -->
+<div id="sobre" onclick="abrirCarta()">
+  <!-- Sobre dibujado en SVG estilo crayola/acuarela -->
+  <svg class="sobre-ilustracion" viewBox="0 0 220 170" xmlns="http://www.w3.org/2000/svg">
+    <!-- Sobre base -->
+    <rect x="10" y="45" width="200" height="120" rx="14" fill="#ffe0f0" stroke="#e090c8" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Solapa del sobre cerrada formando V -->
+    <path d="M10,45 L110,105 L210,45 Z" fill="#f0b0d8" stroke="#d878b0" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Líneas de la base del sobre -->
+    <path d="M10,165 L90,115 M210,165 L130,115" stroke="#d878b0" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <!-- Corazón en el sobre -->
+    <path d="M100,75 C100,68 108,64 110,70 C112,64 120,68 120,75 C120,82 110,90 110,90 C110,90 100,82 100,75Z" fill="#e060a8" opacity="0.8"/>
+    <!-- Flores crayola esquina izq sobre -->
+    <circle cx="35" cy="55" r="7" fill="#f8a0d0" stroke="#e070b0" stroke-width="2"/>
+    <circle cx="28" cy="48" r="4" fill="#f8c0e0" stroke="#e090c8" stroke-width="1.5"/>
+    <circle cx="42" cy="48" r="4" fill="#e8a0f0" stroke="#c870d8" stroke-width="1.5"/>
+    <circle cx="35" cy="43" r="4" fill="#f0b0e8" stroke="#d080d0" stroke-width="1.5"/>
+    <circle cx="35" cy="55" r="3" fill="#fff0f8"/>
+    <!-- Flores crayola esquina der sobre -->
+    <circle cx="185" cy="55" r="7" fill="#d8a0f8" stroke="#b870e0" stroke-width="2"/>
+    <circle cx="178" cy="48" r="4" fill="#e0b8ff" stroke="#c090e8" stroke-width="1.5"/>
+    <circle cx="192" cy="48" r="4" fill="#f0a8f0" stroke="#d060d8" stroke-width="1.5"/>
+    <circle cx="185" cy="43" r="4" fill="#f8b0e8" stroke="#d080d0" stroke-width="1.5"/>
+    <circle cx="185" cy="55" r="3" fill="#f8f0ff"/>
+  </svg>
+
+  <p class="sobre-texto">Para mi Mami 💕</p>
+  <p class="sobre-subtexto">✨ Toca para abrir tu carta ✨</p>
+</div>
+
+<!-- Flores flotantes fondo carta -->
+<div class="flores-flotantes" id="floresFloat">
+  <span class="flor-float" style="left:5%; animation-duration:12s; animation-delay:0s;">🌸</span>
+  <span class="flor-float" style="left:15%; animation-duration:15s; animation-delay:3s;">💜</span>
+  <span class="flor-float" style="left:30%; animation-duration:11s; animation-delay:6s;">🌷</span>
+  <span class="flor-float" style="left:50%; animation-duration:14s; animation-delay:1.5s;">🌸</span>
+  <span class="flor-float" style="left:65%; animation-duration:13s; animation-delay:8s;">💮</span>
+  <span class="flor-float" style="left:80%; animation-duration:16s; animation-delay:4s;">🌸</span>
+  <span class="flor-float" style="left:92%; animation-duration:10s; animation-delay:9s;">💜</span>
+</div>
+
+<!-- La carta -->
+<div id="carta">
+  <div class="carta-papel">
+
+    <!-- Flor esquina superior izquierda (crayola) -->
+    <svg class="flor-esquina tl" width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <g opacity="0.9">
+        <!-- Hojas -->
+        <ellipse cx="55" cy="72" rx="9" ry="18" fill="#a8e0a0" stroke="#78c870" stroke-width="1.8" transform="rotate(-20 55 72)"/>
+        <ellipse cx="68" cy="68" rx="8" ry="14" fill="#b8e8b0" stroke="#88d878" stroke-width="1.5" transform="rotate(25 68 68)"/>
+        <!-- Tallo -->
+        <path d="M62,85 Q58,65 55,50" stroke="#78c870" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- Pétalos flor rosa -->
+        <ellipse cx="55" cy="40" rx="8" ry="14" fill="#f8b0d8" stroke="#e070b0" stroke-width="2" transform="rotate(0 55 40)"/>
+        <ellipse cx="55" cy="40" rx="8" ry="14" fill="#f0a8d0" stroke="#d868a8" stroke-width="2" transform="rotate(45 55 40)"/>
+        <ellipse cx="55" cy="40" rx="8" ry="14" fill="#f8b8e0" stroke="#e080b8" stroke-width="2" transform="rotate(90 55 40)"/>
+        <ellipse cx="55" cy="40" rx="8" ry="14" fill="#f0b0d8" stroke="#d870b0" stroke-width="2" transform="rotate(135 55 40)"/>
+        <!-- Centro -->
+        <circle cx="55" cy="40" r="7" fill="#fce870" stroke="#e8c040" stroke-width="2"/>
+        <circle cx="55" cy="40" r="3" fill="#f8f870" opacity="0.7"/>
+        <!-- Florecita pequeña -->
+        <circle cx="28" cy="75" r="5" fill="#e8a0f0" stroke="#c060d8" stroke-width="1.5"/>
+        <circle cx="22" cy="70" r="3" fill="#f0b8f8" stroke="#d080e0" stroke-width="1.2"/>
+        <circle cx="34" cy="70" r="3" fill="#e8b0f0" stroke="#c868d8" stroke-width="1.2"/>
+        <circle cx="28" cy="65" r="3" fill="#f0a8f0" stroke="#c860d8" stroke-width="1.2"/>
+        <circle cx="28" cy="75" r="2" fill="#fff0ff"/>
+      </g>
+    </svg>
+
+    <!-- Flor esquina superior derecha -->
+    <svg class="flor-esquina tr" width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <g opacity="0.9">
+        <ellipse cx="45" cy="72" rx="9" ry="18" fill="#a8e0a0" stroke="#78c870" stroke-width="1.8" transform="rotate(20 45 72)"/>
+        <ellipse cx="32" cy="68" rx="8" ry="14" fill="#b8e8b0" stroke="#88d878" stroke-width="1.5" transform="rotate(-25 32 68)"/>
+        <path d="M38,85 Q42,65 45,50" stroke="#78c870" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="45" cy="40" rx="8" ry="14" fill="#d8b0f8" stroke="#a870e0" stroke-width="2" transform="rotate(0 45 40)"/>
+        <ellipse cx="45" cy="40" rx="8" ry="14" fill="#d0a8f0" stroke="#a068d8" stroke-width="2" transform="rotate(45 45 40)"/>
+        <ellipse cx="45" cy="40" rx="8" ry="14" fill="#d8b8f8" stroke="#a880e8" stroke-width="2" transform="rotate(90 45 40)"/>
+        <ellipse cx="45" cy="40" rx="8" ry="14" fill="#d0b0f0" stroke="#a070e0" stroke-width="2" transform="rotate(135 45 40)"/>
+        <circle cx="45" cy="40" r="7" fill="#fce870" stroke="#e8c040" stroke-width="2"/>
+        <circle cx="45" cy="40" r="3" fill="#f8f870" opacity="0.7"/>
+        <circle cx="72" cy="75" r="5" fill="#f8a8d8" stroke="#d868b0" stroke-width="1.5"/>
+        <circle cx="78" cy="70" r="3" fill="#f8c0e0" stroke="#e090c8" stroke-width="1.2"/>
+        <circle cx="66" cy="70" r="3" fill="#f0b0d8" stroke="#d878b0" stroke-width="1.2"/>
+        <circle cx="72" cy="65" r="3" fill="#f8b8e0" stroke="#e080b8" stroke-width="1.2"/>
+        <circle cx="72" cy="75" r="2" fill="#fff0f8"/>
+      </g>
+    </svg>
+
+    <!-- Flor esquina inferior izquierda -->
+    <svg class="flor-esquina bl" width="90" height="90" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+      <g opacity="0.85">
+        <ellipse cx="50" cy="30" rx="7" ry="15" fill="#b0e8b0" stroke="#80d080" stroke-width="1.8" transform="rotate(-15 50 30)"/>
+        <path d="M55,15 Q52,35 50,55" stroke="#80d080" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <ellipse cx="50" cy="65" rx="7" ry="11" fill="#f0b8f0" stroke="#c870d8" stroke-width="2" transform="rotate(0 50 65)"/>
+        <ellipse cx="50" cy="65" rx="7" ry="11" fill="#e8b0e8" stroke="#c068d0" stroke-width="2" transform="rotate(60 50 65)"/>
+        <ellipse cx="50" cy="65" rx="7" ry="11" fill="#f0b8f0" stroke="#c870d8" stroke-width="2" transform="rotate(120 50 65)"/>
+        <circle cx="50" cy="65" r="6" fill="#ffe870" stroke="#e8c840" stroke-width="1.8"/>
+        <circle cx="25" cy="60" r="4" fill="#f8a8d0" stroke="#e060a8" stroke-width="1.5"/>
+        <circle cx="20" cy="54" r="2.5" fill="#f8c0e0" stroke="#e090c8" stroke-width="1"/>
+        <circle cx="30" cy="54" r="2.5" fill="#f0b0d8" stroke="#d878b0" stroke-width="1"/>
+        <circle cx="25" cy="60" r="1.5" fill="#fff5f8"/>
+      </g>
+    </svg>
+
+    <!-- Flor esquina inferior derecha -->
+    <svg class="flor-esquina br" width="90" height="90" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+      <g opacity="0.85">
+        <ellipse cx="40" cy="30" rx="7" ry="15" fill="#b0e8b0" stroke="#80d080" stroke-width="1.8" transform="rotate(15 40 30)"/>
+        <path d="M35,15 Q38,35 40,55" stroke="#80d080" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <ellipse cx="40" cy="65" rx="7" ry="11" fill="#f8b8d8" stroke="#e070b0" stroke-width="2" transform="rotate(0 40 65)"/>
+        <ellipse cx="40" cy="65" rx="7" ry="11" fill="#f0b0d0" stroke="#d868a8" stroke-width="2" transform="rotate(60 40 65)"/>
+        <ellipse cx="40" cy="65" rx="7" ry="11" fill="#f8b8d8" stroke="#e070b0" stroke-width="2" transform="rotate(120 40 65)"/>
+        <circle cx="40" cy="65" r="6" fill="#ffe870" stroke="#e8c840" stroke-width="1.8"/>
+        <circle cx="65" cy="60" r="4" fill="#d8a8f8" stroke="#a060e0" stroke-width="1.5"/>
+        <circle cx="70" cy="54" r="2.5" fill="#e0b8ff" stroke="#b080e8" stroke-width="1"/>
+        <circle cx="60" cy="54" r="2.5" fill="#d8b0f8" stroke="#a870e0" stroke-width="1"/>
+        <circle cx="65" cy="60" r="1.5" fill="#f8f0ff"/>
+      </g>
+    </svg>
+
+    <!-- Encabezado -->
+    <div class="carta-encabezado">
+      <div class="carta-titulo">Para ti, Mami 🌸</div>
+      <div class="separador">
+        <div class="separador-linea"></div>
+        <span style="font-size:1.3rem;">💜🌷💜</span>
+        <div class="separador-linea"></div>
+      </div>
+    </div>
+
+    <!-- Cuerpo de la carta -->
+    <div class="carta-cuerpo">
+
+
+      <img src="mama.jpg" width="100px" height="100px">
+
+      <p>
+        Mami, quiero que sepas que <span class="highlight">te quiero muchísimo</span>.
+        A veces las palabras se me quedan cortas, pero lo que te quiero decir
+        es con mucho cariño.
+      </p>
+
+      <p>
+        Has sido <span class="highlight-rosa">una persona increíblemente fuerte</span> —
+        de las más fuertes que conozco. Has cargado tanto, has seguido adelante
+        cuando parecía difícil, y eso te define como una mami unica.
+      </p>
+
+      <p>
+        Sé que a veces <span class="highlight">nos peleamos</span>, y que hay momentos
+        en los que no nos entendemos. Pero siempre, te voy a querer mucho, aun que me regañes.
+      </p>
+
+      <p>
+        Gracias por todo lo que has dado, por ser un papa tabien,
+        por cada vez que saliste adelate sin importar que pasara, por darnos todo y que no nos faltara nada.
+        <span class="highlight-rosa">Eres mi mami, y eso para mí lo es todo. 💕</span>
+      </p>
+
+    </div>
+
+    <!-- Firma -->
+    <div class="carta-firma">
+      Con todo mi cariño,
+      <br>
+      tu hijo 🌸
+      <span class="firma-corazones">💜🌷💗🌸💜</span>
+    </div>
+
+    <!-- Ramita decorativa central inferior -->
+    <div style="text-align:center; margin-top:20px; opacity:0.6; font-size:1.2rem;">
+      🌿🌸🌿🌸🌿
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function abrirCarta() {
+    const sobre = document.getElementById('sobre');
+    const carta = document.getElementById('carta');
+    const flores = document.getElementById('floresFloat');
+
+    sobre.classList.add('abierto');
+
+    setTimeout(() => {
+      carta.classList.add('visible');
+      flores.classList.add('visible');
+      // ocultar pétalos del sobre
+      document.querySelectorAll('.petalo-bg').forEach(p => p.style.display = 'none');
+    }, 600);
+  }
+</script>
+</body>
+</html>
